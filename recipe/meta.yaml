@@ -1,22 +1,23 @@
 {% set name = "pynumpress" %}
-{% set version = "0.0.8" %}
-{% set sha256 = "8c449687d6924a71ee3d20331ea1a6e9f223ee82682a3b6f6eba5da26c46d591" %}
+{% set version = "0.1.2" %}
+{% set sha256 = "0e3a6197d4121ba269f221b82f5ce937838f2463854540bf9b59895fa3bbf2f1" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
-  number: 2
+  number: 0
   script: {{ PYTHON }} -m pip install . --no-deps -vv
 
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
   host:
     - python
